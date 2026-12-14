@@ -143,6 +143,38 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Next.js client rendering a custom HTML5 Canvas loop with Vanilla CSS Modules, paired with an Express + Socket.io real-time match server and Mongoose persistence.",
   },
   {
+    id: "vndb-mobile",
+    slug: "vndb-mobile",
+    title: "VNDB Mobile",
+    tagline: "Dark-first Expo & React Native companion app for the Visual Novel Database",
+    description:
+      "A native mobile client powered by the VNDB Kana API v2 featuring curated discovery feeds, multi-facet search, 6-tab visual novel & character dossiers, spoiler-safe BBCode rendering, encrypted VNDB account sync, offline bookmarks, and automated GitHub Actions Android APK releases.",
+    category: "Mobile & Tools",
+    year: "2026",
+    image: "/projects/vndb-mobile.jpg",
+    imageAlt:
+      "Sculptural matte obsidian mobile slab with layered smoked-glass story archive plates linked by copper filaments representing VNDB Mobile",
+    repoUrl: "https://github.com/aedriansagap/vndb-mobile",
+    featured: true,
+    language: "TypeScript",
+    techStack: [
+      "React Native",
+      "Expo SDK 56",
+      "TypeScript",
+      "TanStack Query",
+      "React Navigation",
+      "Expo SecureStore",
+      "GitHub Actions",
+    ],
+    highlights: [
+      "TanStack Query caching with lazy-loaded Cast & Releases tabs, expo-image memory-disk caching, and AbortSignal + 429 exponential-backoff retries.",
+      "Custom stack-based VNDB BBCode parser with nested tap-to-reveal spoilers, NSFW Safe Mode blur guards, swipeable gallery lightbox, and cross-navigation.",
+      "Encrypted VNDB token auth (expo-secure-store), 0.1-precision scoring, custom labels, offline bookmarks, haptics, and automated Android APK CI releases.",
+    ],
+    architectureNote:
+      "Expo SDK 56 / React Native 0.85 strict TypeScript app backed by a typed VNDB Kana API v2 client, centralized Auth/Bookmarks/Preferences contexts, root ErrorBoundary, and a CI pipeline running Gradle release builds with apksigner and SHA-256 verification.",
+  },
+  {
     id: "reclaim",
     slug: "lost-and-found-app",
     title: "RECLAIM — Lost & Found",
@@ -291,11 +323,11 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
     pinned: true,
   },
   {
-    name: "vndb-mobile",
-    language: "TypeScript / Expo",
+    name: "Horror-Drive",
+    language: "TypeScript / Three.js",
     year: "2026",
-    summary: "Native dark-mode React Native mobile client for the Visual Novel Database powered by VNDB Kana API v2.",
-    repoUrl: "https://github.com/aedriansagap/vndb-mobile",
+    summary: "3D highway survival horror driving game built with Three.js, Cannon-es vehicle physics, procedural Simplex terrain, enemy AI, and a telemetry HUD.",
+    repoUrl: "https://github.com/aedriansagap/Horror-Drive",
   },
   {
     name: "journal-cli",
@@ -372,7 +404,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Frameworks & UI",
-    items: ["Next.js", "React", "React Native (Expo)", "FastAPI", "Node.js & Express", "Flask", "Tauri"],
+    items: ["Next.js", "React", "React Native (Expo)", "TanStack Query", "FastAPI", "Node.js & Express", "Flask", "Tauri"],
   },
   {
     category: "Data & Applied AI",
@@ -380,6 +412,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Quality & Infrastructure",
-    items: ["Docker", "Playwright E2E", "k6 Load Testing", "WebSockets / Socket.io", "Linux", "Git & GitHub Actions"],
+    items: ["Docker", "Vitest", "Playwright E2E", "k6 Load Testing", "WebSockets / Socket.io", "Linux", "Git & GitHub Actions"],
   },
 ];
