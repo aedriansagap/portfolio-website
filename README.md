@@ -6,7 +6,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Vani
 
 ## Highlights
 
-- **Curated GitHub Project Showcase** — Highlights major repositories (`Agentic-Ticketing-System`, `TypeClash`, `lost-and-found-app` / RECLAIM, `ai-portfolio-assistant`, `cybersecurity-pokemon-fighting-game`, `epub_reader`, `vit-eurosat`, and `aedex-simpleUI`) with live demo links, source links, category filtering, and technical breakdown modals.
+- **Curated GitHub Project Showcase** — Highlights major repositories (`Agentic-Ticketing-System`, `perfgate`, `TypeClash`, `vndb-mobile`, `lost-and-found-app` / RECLAIM, `ai-portfolio-assistant`, `cybersecurity-pokemon-fighting-game`, `epub_reader`, `vit-eurosat`, and `aedex-simpleUI`) with live demo links, source links, category filtering, and technical breakdown modals.
 - **Experience, Thesis & Credentials Ledger** — Details DOST Regional Office I internship impact (E-sumite / FTRACS), VisitTrack LAN thesis (Docker, Playwright, k6), DMMMSU BS Computer Science (Magna Cum Laude), and PhilNITS IT Passport certification.
 - **Direct Social & Contact Channels** — LinkedIn (`linkedin.com/in/aedrian-sagap-936191247`), GitHub (`github.com/aedriansagap`), and one-click copyable email.
 - **Dual Theme Support** — Persistent Obsidian (dark) and Paper (light) modes with accessible keyboard navigation and responsive layout.
