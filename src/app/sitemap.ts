@@ -5,10 +5,15 @@ import { SITE_SEO, SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const images = [
-    `${SITE_URL}${SITE_SEO.ogImagePath}`,
-    ...FEATURED_PROJECTS.map((project) => `${SITE_URL}${project.image}`),
-  ];
+  const images = Array.from(
+    new Set([
+      `${SITE_URL}${SITE_SEO.ogImagePath}`,
+      ...FEATURED_PROJECTS.flatMap((project) => [
+        `${SITE_URL}${project.image}`,
+        ...(project.screenshots?.map((shot) => `${SITE_URL}${shot.src}`) ?? []),
+      ]),
+    ]),
+  );
 
   return [
     {

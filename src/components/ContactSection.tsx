@@ -95,7 +95,9 @@ export default function ContactSection() {
               <ArrowUpRightIcon size={15} className="channel-arrow" />
             </div>
             <p className="channel-value">github.com/{PROFILE.githubHandle}</p>
-            <p className="channel-hint">20 public repositories, codebases &amp; live deployments</p>
+            <p className="channel-hint">
+              {`${PROFILE.publicReposCount} public repositories, codebases & live deployments`}
+            </p>
           </a>
 
           <a

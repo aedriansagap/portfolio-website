@@ -80,7 +80,7 @@ export function buildPortfolioJsonLd() {
             url: project.liveUrl ?? project.repoUrl,
             programmingLanguage: project.language,
             keywords: project.techStack,
-            image: `${SITE_URL}${project.image}`,
+            image: `${SITE_URL}${project.screenshots?.[0]?.src ?? project.image}`,
             author: {
               "@id": `${SITE_URL}/#person`,
             },
