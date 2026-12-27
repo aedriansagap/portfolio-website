@@ -1,5 +1,12 @@
 export type ProjectCategory = "All" | "AI & ML" | "Full-Stack & Web" | "Mobile & Tools";
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+  viewport?: "desktop" | "mobile";
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -10,8 +17,10 @@ export interface ProjectItem {
   year: string;
   image: string;
   imageAlt: string;
+  screenshots?: ProjectScreenshot[];
   repoUrl: string;
   liveUrl?: string;
+  releasesUrl?: string;
   featured?: boolean;
   pinned?: boolean;
   stars?: number;
@@ -59,11 +68,13 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/aedrian-sagap-936191247/",
   linkedinLabel: "linkedin.com/in/aedrian-sagap-936191247",
   availability: "Open to software engineering roles & collaborations",
+  publicReposCount: 21,
+  liveAppsCount: 5,
   credentials: [
     { label: "Education", value: "BS Computer Science · Magna Cum Laude (2026)" },
     { label: "Certification", value: "PhilNITS IT Passport (IP) Certified" },
     { label: "Core Focus", value: "Full-Stack · Applied AI / RAG · Mobile" },
-    { label: "Public Work", value: "20 GitHub Repositories · 4 Live Web Apps" },
+    { label: "Public Work", value: "21 GitHub Repositories · 5 Live Web Apps" },
   ],
 } as const;
 
@@ -79,6 +90,20 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     year: "2026",
     image: "/projects/agentic-ticketing.jpg",
     imageAlt: "Minimalist architectural workflow diagram representing the Agentic Ticketing System",
+    screenshots: [
+      {
+        src: "/projects/screenshots/agentic-ticketing-dashboard.jpg",
+        alt: "ResolveAI Support Tickets dashboard showing live SLA countdowns, priority badges, and the AI Agent Chat sidebar",
+        caption: "Support Tickets workspace with real-time SLA countdowns, priority filtering, and the autonomous Groq ReAct Agent Chat sidebar.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/agentic-ticketing-analytics.jpg",
+        alt: "ResolveAI Operations and Compliance Analytics dashboard displaying SLA compliance, MTTR, FRT, AI deflection rate, and CSAT KPIs",
+        caption: "Operations & Compliance Analytics surfacing SLA compliance, MTTR, First Response Time, AI deflection rate, CSAT, and CSV export.",
+        viewport: "desktop",
+      },
+    ],
     repoUrl: "https://github.com/aedriansagap/Agentic-Ticketing-System",
     liveUrl: "https://agentic-ticketing-system.vercel.app",
     featured: true,
@@ -103,6 +128,20 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     year: "2026",
     image: "/projects/perfgate.jpg",
     imageAlt: "Minimalist obsidian histogram columns intersected by a copper latency threshold beam representing PerfGate",
+    screenshots: [
+      {
+        src: "/projects/screenshots/perfgate-regression.jpg",
+        alt: "PerfGate interactive playground demonstrating a failed Slow Regression gate decision and sticky GitHub PR diff table",
+        caption: "Interactive Budget & PR Report Playground simulating a +53.8% p95 latency regression with sticky PR Markdown diff and gate findings.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/perfgate-healthy.jpg",
+        alt: "PerfGate interactive playground showing a Healthy PR pass decision across three API targets",
+        caption: "Healthy PR baseline comparison with interactive p95 budget, regression percentage, and millisecond noise-floor sliders.",
+        viewport: "desktop",
+      },
+    ],
     repoUrl: "https://github.com/aedriansagap/perfgate",
     liveUrl: "https://aedriansagap.github.io/perfgate",
     featured: true,
@@ -117,16 +156,140 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Dual-target tsup + esbuild pipeline publishing a typed ESM CLI/library alongside a single-file Node 20 GitHub Action bundle verified by self-dogfooding CI workflows and Vitest integration suites.",
   },
   {
+    id: "agent-skills",
+    slug: "agent-skills",
+    title: "Agent Skills — Production AI Skill Catalog",
+    tagline: "10 agentskills.io engineering playbooks with zero-dependency Node CLI auditors & live catalog",
+    description:
+      "An open-source collection of 10 production-grade AI coding agent skills spanning Expo Android APK CI releases, React Native offline caching, GitHub Actions hardening, .NET modular monoliths, stored-procedure CQRS, and API latency contract gates—complete with an interactive catalog site and Claude Code marketplace packaging.",
+    category: "AI & ML",
+    year: "2026",
+    image: "/projects/agent-skills.jpg",
+    imageAlt: "Modular obsidian and parchment architectural skill cartridges connected by copper traces representing Agent Skills",
+    screenshots: [
+      {
+        src: "/projects/screenshots/agent-skills-hero.jpg",
+        alt: "Agent Skills interactive catalog landing page with multi-agent install switcher and live CLI spec validation output",
+        caption: "Interactive catalog landing with one-click installers (skills.sh, Claude Code, Gemini CLI, Antigravity/Codex) and live validator output.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/agent-skills-catalog.jpg",
+        alt: "Agent Skills searchable catalog grid showing Wave 1 Mobile/CI and Wave 2 Backend/Reliability engineering skills",
+        caption: "Domain-filterable catalog indexing all 10 progressive-disclosure skills, reference counts, and bundled zero-dependency CLI scripts.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/agent-skills-inspector.jpg",
+        alt: "Agent Skills slide-over drawer inspecting expo-android-apk-release capabilities, install commands, bundled files, and frontmatter",
+        caption: "In-browser SKILL.md inspector surfacing capabilities, copyable install snippets, reference docs, and verified agentskills.io frontmatter.",
+        viewport: "desktop",
+      },
+    ],
+    repoUrl: "https://github.com/aedriansagap/agent-skills",
+    liveUrl: "https://aedriansagap.github.io/agent-skills/",
+    featured: true,
+    language: "JavaScript",
+    techStack: ["Node.js", "agentskills.io", "JavaScript", "GitHub Actions", "GitHub Pages", "Claude Marketplace", "CLI"],
+    highlights: [
+      "10 compact routing-grade SKILL.md playbooks (49–85 lines each) paired with 18 on-demand references across Mobile/CI and Backend/Reliability packs.",
+      "5 zero-dependency Node.js 20+ executable auditors covering Android release workflows, GitHub Actions security, .NET VSA boundaries, API latency gates, and spec scoring.",
+      "CI-validated on every push with automated spec, link, Claude marketplace.json, and live HTTP integration tests plus an interactive GitHub Pages catalog.",
+    ],
+    architectureNote:
+      "Progressive-disclosure skill repository shipping a universal npx skills package, .claude-plugin/marketplace.json bundle catalog, Node built-in test runner verification suite, and static GitHub Pages catalog site.",
+  },
+  {
+    id: "vndb-mobile",
+    slug: "vndb-mobile",
+    title: "VNDB Mobile",
+    tagline: "Offline-first Expo & React Native companion app for the Visual Novel Database (v1.2)",
+    description:
+      "A dark-first native mobile client powered by the VNDB Kana API v2 featuring curated discovery feeds, multi-tag power search, 6-tab visual novel details, character & staff/seiyuu dossiers, spoiler-safe BBCode rendering, encrypted account sync, offline cache persistence, deep linking, and published Android APK releases.",
+    category: "Mobile & Tools",
+    year: "2026",
+    image: "/projects/vndb-mobile.jpg",
+    imageAlt:
+      "Sculptural matte obsidian mobile slab with layered smoked-glass story archive plates linked by copper filaments representing VNDB Mobile",
+    screenshots: [
+      {
+        src: "/projects/screenshots/vndb-mobile-showcase.jpg",
+        alt: "VNDB Mobile three-screen showcase featuring Search Quick Collections, Discover Hub with Steins;Gate spotlight, and 6-tab Visual Novel Details",
+        caption: "Three-screen walkthrough of VNDB Mobile v1.2.0: Discover Hub with Safe Mode, Search Quick Collections, and 6-tab Visual Novel Details.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/vndb-mobile-discover.jpg",
+        alt: "VNDB Mobile Discover Hub mobile screen showing Steins;Gate spotlight, Safe Mode shield, community quote, and Top Rated grid",
+        caption: "Discover Hub with curated category tabs, Top Rated editorial spotlight, Safe Mode blur protection, live VNDB quotes, and database metrics.",
+        viewport: "mobile",
+      },
+      {
+        src: "/projects/screenshots/vndb-mobile-details.jpg",
+        alt: "VNDB Mobile Details screen for Steins;Gate showing backdrop poster lockup, rating metrics, 6-tab bar, and BBCode synopsis",
+        caption: "Modular 6-tab Visual Novel Details (Overview, Cast, Releases, Tags, Staff, Related) with Similar VNs, bookmarking, and BBCode spoiler rendering.",
+        viewport: "mobile",
+      },
+      {
+        src: "/projects/screenshots/vndb-mobile-search.jpg",
+        alt: "VNDB Mobile Search screen with Visual Novels and Characters toggle, multi-facet filter sheet trigger, and Quick Collections",
+        caption: "Dual-mode Search with Quick Collections (including 2020s Masterpieces) and power filters for multi-tag include/exclude, era range, and rating.",
+        viewport: "mobile",
+      },
+    ],
+    repoUrl: "https://github.com/aedriansagap/vndb-mobile",
+    releasesUrl: "https://github.com/aedriansagap/vndb-mobile/releases",
+    featured: true,
+    pinned: true,
+    language: "TypeScript",
+    techStack: [
+      "React Native",
+      "Expo SDK 56",
+      "TypeScript",
+      "TanStack Query",
+      "Jest / RNTL",
+      "Expo SecureStore",
+      "GitHub Actions",
+    ],
+    highlights: [
+      "Offline-first TanStack Query persistence (24h AsyncStorage cache with privacy-safe allowlist), live expo-network OfflineBanner, and expo-image memory-disk caching.",
+      "Dedicated Staff & Seiyuu dossiers, Similar VNs rail, multi-tag include/exclude & era power search, personal score distribution histogram, and Android deep linking.",
+      "Encrypted VNDB token auth (expo-secure-store), 56 automated Jest + RNTL v14 tests across 11 suites, PR CI, and published apksigner-verified Android APK releases.",
+    ],
+    architectureNote:
+      "Modular Expo SDK 56 / React Native 0.85 strict TypeScript architecture with domain-split screen modules, typed VNDB Kana API v2 client (AbortSignal + 429 backoff), root ErrorBoundary, and automated Gradle APK release workflows.",
+  },
+  {
     id: "typeclash",
     slug: "TypeClash",
     title: "TypeClash",
-    tagline: "Real-time competitive multiplayer typing survival arena",
+    tagline: "Real-time competitive multiplayer typing survival arena & co-op boss raids",
     description:
-      "Turns classic typing tests into a head-to-head Tetris-style survival duel. Words cascade down an HTML5 Canvas arena; chaining flawless combos sends chaotic 'garbage' words to overwhelm opponents across private 6-digit WebSocket rooms with persistent global leaderboards.",
+      "Turns classic typing tests into a head-to-head Tetris-style survival duel and co-op raid arena. Words cascade down an HTML5 Canvas battlefield; chaining flawless combos sends chaotic garbage waves across WebSocket matchmaking lobbies with Boss Rush encounters, key heatmaps, and global leaderboards.",
     category: "Full-Stack & Web",
     year: "2026",
     image: "/projects/typeclash.jpg",
     imageAlt: "Geometric split-screen mechanical keyboard illustration representing TypeClash",
+    screenshots: [
+      {
+        src: "/projects/screenshots/typeclash-lobby.jpg",
+        alt: "TypeClash mode hub showing Match Duration controls, Play Solo, Daily Run, Boss Rush and Co-Op Raids, Quick Match Auto SBMM, and Word Packs",
+        caption: "Arena Mode Hub with Match Duration presets, special modifiers, Quick Match (Auto SBMM), Private Rooms, Word Packs, and Key Heatmap.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/typeclash-boss-rush.jpg",
+        alt: "TypeClash Boss Rush and Raids roster displaying Ignis, Glitch, Chronos, and Aetheria boss encounters with phase spells and soundtrack previews",
+        caption: "Boss Rush & Co-Op Raids roster featuring multi-phase bosses (Ignis, Glitch, Chronos, Aetheria) with custom spell mechanics and tracks.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/typeclash-entry.jpg",
+        alt: "TypeClash esports entry screen with Quick Play guest handle input, Ranked Matchmaking overview, and mechanical key acoustics",
+        caption: "Instant Quick Play entry highlighting Ranked Matchmaking, Co-Op Raid Titans, and selectable mechanical switch acoustics.",
+        viewport: "desktop",
+      },
+    ],
     repoUrl: "https://github.com/aedriansagap/TypeClash",
     liveUrl: "https://type-clash.vercel.app",
     featured: true,
@@ -136,43 +299,11 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     techStack: ["Next.js", "TypeScript", "HTML5 Canvas", "Socket.io", "Node.js", "Express", "MongoDB"],
     highlights: [
       "Deterministic multiplayer word synchronization via seedrandom so both opponents face identical spawns.",
-      "Every 5-combo streak dispatches accelerated garbage waves to disrupt the opponent's screen.",
-      "Live WPM, accuracy, and garbage telemetry with 1-, 3-, and 5-minute MongoDB leaderboard divisions.",
+      "Every 5-combo streak dispatches accelerated garbage waves alongside Boss Rush & Co-Op Raid titan encounters.",
+      "Live WPM, accuracy, key ergonomics heatmap, and persistent MongoDB Elo & duration leaderboard divisions.",
     ],
     architectureNote:
       "Next.js client rendering a custom HTML5 Canvas loop with Vanilla CSS Modules, paired with an Express + Socket.io real-time match server and Mongoose persistence.",
-  },
-  {
-    id: "vndb-mobile",
-    slug: "vndb-mobile",
-    title: "VNDB Mobile",
-    tagline: "Dark-first Expo & React Native companion app for the Visual Novel Database",
-    description:
-      "A native mobile client powered by the VNDB Kana API v2 featuring curated discovery feeds, multi-facet search, 6-tab visual novel & character dossiers, spoiler-safe BBCode rendering, encrypted VNDB account sync, offline bookmarks, and automated GitHub Actions Android APK releases.",
-    category: "Mobile & Tools",
-    year: "2026",
-    image: "/projects/vndb-mobile.jpg",
-    imageAlt:
-      "Sculptural matte obsidian mobile slab with layered smoked-glass story archive plates linked by copper filaments representing VNDB Mobile",
-    repoUrl: "https://github.com/aedriansagap/vndb-mobile",
-    featured: true,
-    language: "TypeScript",
-    techStack: [
-      "React Native",
-      "Expo SDK 56",
-      "TypeScript",
-      "TanStack Query",
-      "React Navigation",
-      "Expo SecureStore",
-      "GitHub Actions",
-    ],
-    highlights: [
-      "TanStack Query caching with lazy-loaded Cast & Releases tabs, expo-image memory-disk caching, and AbortSignal + 429 exponential-backoff retries.",
-      "Custom stack-based VNDB BBCode parser with nested tap-to-reveal spoilers, NSFW Safe Mode blur guards, swipeable gallery lightbox, and cross-navigation.",
-      "Encrypted VNDB token auth (expo-secure-store), 0.1-precision scoring, custom labels, offline bookmarks, haptics, and automated Android APK CI releases.",
-    ],
-    architectureNote:
-      "Expo SDK 56 / React Native 0.85 strict TypeScript app backed by a typed VNDB Kana API v2 client, centralized Auth/Bookmarks/Preferences contexts, root ErrorBoundary, and a CI pipeline running Gradle release builds with apksigner and SHA-256 verification.",
   },
   {
     id: "reclaim",
@@ -199,6 +330,42 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Shared Supabase PostgreSQL + Storage backend powering an Expo mobile app, responsive web client, and admin monitoring console with end-to-end RLS isolation.",
   },
   {
+    id: "cybermon",
+    slug: "cybersecurity-pokemon-fighting-game",
+    title: "CyberMon: Tekken Protocol",
+    tagline: "2.5D Tekken-inspired cybersecurity tournament fighting game",
+    description:
+      "Built for an internal 2026 company cybersecurity tournament—pairing a custom 60 FPS HTML5 Canvas fighting engine (4-limb attacks, air juggles, 3D sidestepping, Firewall guard gauges) with an authoritative FastAPI WebSocket backend for LAN & online PvP.",
+    category: "Full-Stack & Web",
+    year: "2026",
+    image: "/projects/cybermon.jpg",
+    imageAlt: "Isometric hexagonal firewall arena illustration representing CyberMon Tekken Protocol",
+    screenshots: [
+      {
+        src: "/projects/screenshots/cybermon-battle.jpg",
+        alt: "CyberMon live 2.5D tournament battle between Lucario and Greninja with HP bars, Zero-Day Firewall gauges, and slash attack effects",
+        caption: "Live 60 FPS HTML5 Canvas 2.5D tournament combat between Lucario and Greninja with HP/Firewall gauges, combat feed, and SOC hack prompts.",
+        viewport: "desktop",
+      },
+      {
+        src: "/projects/screenshots/cybermon-roster.jpg",
+        alt: "CyberMon fighter selection roster with 8 Pokemon fighters and Pokedex combat telemetry frame data panel for Lucario",
+        caption: "Tournament roster and Pokedex combat telemetry detailing move sets, launcher damage, AI threat tiers, and Zero-Day Rage Art triggers.",
+        viewport: "desktop",
+      },
+    ],
+    repoUrl: "https://github.com/aedriansagap/cybersecurity-pokemon-fighting-game",
+    language: "JavaScript",
+    techStack: ["FastAPI", "Python", "WebSockets", "HTML5 Canvas", "JavaScript"],
+    highlights: [
+      "Tekken-style 4-limb combat, high/mid/low guard hierarchy, launchers, air juggles, and 2.5D lane sidesteps.",
+      "Zero-Day Rage Arts require solving live cybersecurity challenges to authenticate and unleash super moves.",
+      "Supports 4 AI threat levels, local 2-player PvP, SOC frame-data training, and room-code LAN matchmaking.",
+    ],
+    architectureNote:
+      "Authoritative Python FastAPI + WebSocket game server broadcasting room states across local networks, driving a zero-dependency 60 FPS Canvas renderer with 15+ incident-response trivia scenarios.",
+  },
+  {
     id: "ai-portfolio-assistant",
     slug: "ai-portfolio-assistant",
     title: "AI Portfolio Assistant",
@@ -210,7 +377,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     image: "/projects/ai-assistant.jpg",
     imageAlt: "Layered architectural knowledge monoliths illuminated by amber light representing AI Portfolio Assistant",
     repoUrl: "https://github.com/aedriansagap/ai-portfolio-assistant",
-    pinned: true,
     language: "Python",
     techStack: ["Python", "Flask", "llama.cpp", "ChromaDB", "SentenceTransformers", "Docker"],
     highlights: [
@@ -220,28 +386,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     architectureNote:
       "Lightweight Flask API orchestrating vector similarity retrieval against local ChromaDB collections before constructing grounded prompt contexts for local LLM inference.",
-  },
-  {
-    id: "cybermon",
-    slug: "cybersecurity-pokemon-fighting-game",
-    title: "CyberMon: Tekken Protocol",
-    tagline: "2.5D Tekken-inspired cybersecurity tournament fighting game",
-    description:
-      "Built for an internal 2026 company cybersecurity tournament—pairing a custom 60 FPS HTML5 Canvas fighting engine (4-limb attacks, air juggles, 3D sidestepping, Firewall guard gauges) with an authoritative FastAPI WebSocket backend for LAN & online PvP.",
-    category: "Full-Stack & Web",
-    year: "2026",
-    image: "/projects/cybermon.jpg",
-    imageAlt: "Isometric hexagonal firewall arena illustration representing CyberMon Tekken Protocol",
-    repoUrl: "https://github.com/aedriansagap/cybersecurity-pokemon-fighting-game",
-    language: "JavaScript",
-    techStack: ["FastAPI", "Python", "WebSockets", "HTML5 Canvas", "JavaScript"],
-    highlights: [
-      "Tekken-style 4-limb combat, high/mid/low guard hierarchy, launchers, air juggles, and 2.5D lane sidesteps.",
-      "Zero-Day Rage Arts require solving live cybersecurity challenges to authenticate and unleash super moves.",
-      "Supports 4 AI threat levels, local 2-player PvP, SOC frame-data training, and room-code LAN matchmaking.",
-    ],
-    architectureNote:
-      "Authoritative Python FastAPI + WebSocket game server broadcasting room states across local networks, driving a zero-dependency 60 FPS Canvas renderer with 15+ incident-response trivia scenarios.",
   },
   {
     id: "epub-reader",
@@ -412,6 +556,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Quality & Infrastructure",
-    items: ["Docker", "Vitest", "Playwright E2E", "k6 Load Testing", "WebSockets / Socket.io", "Linux", "Git & GitHub Actions"],
+    items: ["Docker", "Vitest", "Jest / RNTL", "Playwright E2E", "k6 Load Testing", "WebSockets / Socket.io", "Linux", "Git & GitHub Actions"],
   },
 ];

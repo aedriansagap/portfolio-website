@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   ARCHIVE_REPOS,
@@ -8,8 +8,17 @@ import {
   PROFILE,
   type ProjectCategory,
   type ProjectItem,
+  type ProjectScreenshot,
 } from "@/data/portfolio";
-import { ArrowUpRightIcon, CloseIcon, GitHubIcon, StarIcon } from "./Icons";
+import {
+  ArrowUpRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  GitHubIcon,
+  LayersIcon,
+  StarIcon,
+} from "./Icons";
 import "./ProjectShowcase.css";
 
 const CATEGORIES: ProjectCategory[] = [
@@ -22,6 +31,7 @@ const CATEGORIES: ProjectCategory[] = [
 export default function ProjectShowcase() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   const counts = useMemo(() => {
     const map: Record<ProjectCategory, number> = {
@@ -41,11 +51,43 @@ export default function ProjectShowcase() {
     return FEATURED_PROJECTS.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
 
+  const modalSlides = useMemo<ProjectScreenshot[]>(() => {
+    if (!selectedProject) return [];
+    if (selectedProject.screenshots && selectedProject.screenshots.length > 0) {
+      return selectedProject.screenshots;
+    }
+    return [
+      {
+        src: selectedProject.image,
+        alt: selectedProject.imageAlt,
+        caption: selectedProject.tagline,
+        viewport: "desktop",
+      },
+    ];
+  }, [selectedProject]);
+
+  const openProjectModal = useCallback((project: ProjectItem) => {
+    setSelectedProject(project);
+    setActiveSlideIndex(0);
+  }, []);
+
+  const stepSlide = useCallback(
+    (delta: number) => {
+      if (modalSlides.length <= 1) return;
+      setActiveSlideIndex((prev) => (prev + delta + modalSlides.length) % modalSlides.length);
+    },
+    [modalSlides.length],
+  );
+
   useEffect(() => {
     if (!selectedProject) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
+      } else if (event.key === "ArrowRight") {
+        stepSlide(1);
+      } else if (event.key === "ArrowLeft") {
+        stepSlide(-1);
       }
     };
     const previousOverflow = document.body.style.overflow;
@@ -55,7 +97,10 @@ export default function ProjectShowcase() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProject, stepSlide]);
+
+  const activeSlide = modalSlides[activeSlideIndex] ?? modalSlides[0];
+  const modalHasScreenshots = Boolean(selectedProject?.screenshots?.length);
 
   return (
     <section id="projects" className="projects-section">
@@ -64,8 +109,8 @@ export default function ProjectShowcase() {
           <span className="eyebrow">01 / Selected GitHub Work</span>
           <h2 className="section-title">Major Projects</h2>
           <p className="section-subtitle">
-            Curated directly from my GitHub repositories—spanning autonomous AI agents,
-            real-time multiplayer engines, cross-platform mobile apps, and developer tools.
+            Curated directly from my GitHub repositories—featuring live application captures,
+            autonomous AI agents, developer tooling, cross-platform mobile apps, and real-time arenas.
           </p>
         </div>
 
@@ -93,6 +138,12 @@ export default function ProjectShowcase() {
       <div className="projects-grid">
         {visibleProjects.map((project, index) => {
           const isWide = activeCategory === "All" && project.featured;
+          const primaryScreen = project.screenshots?.[0];
+          const hasScreenshots = Boolean(project.screenshots?.length);
+          const screenCount = project.screenshots?.length ?? 0;
+          const cardSrc = primaryScreen?.src ?? project.image;
+          const cardAlt = primaryScreen?.alt ?? project.imageAlt;
+
           return (
             <article
               key={project.id}
@@ -101,23 +152,48 @@ export default function ProjectShowcase() {
               <button
                 type="button"
                 className="project-media-trigger"
-                onClick={() => setSelectedProject(project)}
-                aria-label={`Inspect technical breakdown for ${project.title}`}
+                onClick={() => openProjectModal(project)}
+                aria-label={
+                  hasScreenshots
+                    ? `Inspect ${screenCount} screenshots and architecture for ${project.title}`
+                    : `Inspect technical breakdown for ${project.title}`
+                }
               >
-                <div className="project-media">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes={
-                      isWide
-                        ? "(max-width: 960px) 100vw, 560px"
-                        : "(max-width: 768px) 100vw, 560px"
-                    }
-                    priority={index < 2}
-                    className="project-img"
-                  />
-                  <span className="media-inspect-cue">Read breakdown</span>
+                <div className={`project-media ${hasScreenshots ? "has-screenshot" : ""}`}>
+                  {isWide && hasScreenshots ? (
+                    <div className="project-screen-frame">
+                      <Image
+                        src={cardSrc}
+                        alt={cardAlt}
+                        fill
+                        sizes="(max-width: 960px) 100vw, 620px"
+                        priority={index < 2}
+                        className="project-img project-img-screen"
+                      />
+                    </div>
+                  ) : (
+                    <Image
+                      src={cardSrc}
+                      alt={cardAlt}
+                      fill
+                      sizes={
+                        isWide
+                          ? "(max-width: 960px) 100vw, 620px"
+                          : "(max-width: 768px) 100vw, 560px"
+                      }
+                      priority={index < 2}
+                      className={`project-img ${hasScreenshots ? "project-img-screen" : ""}`}
+                    />
+                  )}
+                  {hasScreenshots && (
+                    <span className="media-screen-badge">
+                      <LayersIcon size={12} />
+                      {screenCount} {screenCount === 1 ? "Screen" : "Screens"}
+                    </span>
+                  )}
+                  <span className="media-inspect-cue">
+                    {hasScreenshots ? "Inspect gallery" : "Read breakdown"}
+                  </span>
                 </div>
               </button>
 
@@ -132,6 +208,12 @@ export default function ProjectShowcase() {
                       <span className="meta-live">Live</span>
                     </>
                   )}
+                  {!project.liveUrl && project.releasesUrl && (
+                    <>
+                      <span className="meta-sep" aria-hidden="true">·</span>
+                      <span className="meta-live">APK Release</span>
+                    </>
+                  )}
                   {project.stars ? (
                     <span className="meta-stars" title={`${project.stars} GitHub star`}>
                       <StarIcon size={12} />
@@ -144,7 +226,7 @@ export default function ProjectShowcase() {
                   <button
                     type="button"
                     className="project-title-btn"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => openProjectModal(project)}
                   >
                     {project.title}
                   </button>
@@ -173,6 +255,18 @@ export default function ProjectShowcase() {
                       <ArrowUpRightIcon size={14} />
                     </a>
                   )}
+                  {!project.liveUrl && project.releasesUrl && (
+                    <a
+                      id={`releases-${project.id}`}
+                      href={project.releasesUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link project-link-primary"
+                    >
+                      APK Releases
+                      <ArrowUpRightIcon size={14} />
+                    </a>
+                  )}
                   <a
                     id={`repo-${project.id}`}
                     href={project.repoUrl}
@@ -188,9 +282,9 @@ export default function ProjectShowcase() {
                     id={`details-${project.id}`}
                     type="button"
                     className="project-link project-link-muted"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => openProjectModal(project)}
                   >
-                    Architecture →
+                    {hasScreenshots ? "Screens & Arch →" : "Architecture →"}
                   </button>
                 </div>
               </div>
@@ -213,7 +307,7 @@ export default function ProjectShowcase() {
             rel="noopener noreferrer"
             className="archive-all-link"
           >
-            View all 20 repositories
+            View all {PROFILE.publicReposCount} repositories
             <ArrowUpRightIcon size={15} />
           </a>
         </div>
@@ -242,8 +336,8 @@ export default function ProjectShowcase() {
         </ul>
       </div>
 
-      {/* Technical Breakdown Modal */}
-      {selectedProject && (
+      {/* Technical Breakdown & Interactive Screenshot Gallery Modal */}
+      {selectedProject && activeSlide && (
         <div
           className="project-modal-backdrop"
           role="presentation"
@@ -277,14 +371,99 @@ export default function ProjectShowcase() {
             </div>
 
             <div className="modal-scroll">
-              <div className="modal-media">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.imageAlt}
-                  fill
-                  sizes="(max-width: 780px) 100vw, 720px"
-                  className="project-img"
-                />
+              <div className="modal-gallery">
+                <div
+                  className={`modal-media ${
+                    activeSlide.viewport === "mobile" ? "is-mobile-stage" : ""
+                  }`}
+                >
+                  {activeSlide.viewport === "mobile" ? (
+                    <div className="modal-phone-frame">
+                      <Image
+                        src={activeSlide.src}
+                        alt={activeSlide.alt}
+                        fill
+                        sizes="260px"
+                        className="modal-phone-img"
+                      />
+                    </div>
+                  ) : (
+                    <Image
+                      src={activeSlide.src}
+                      alt={activeSlide.alt}
+                      fill
+                      sizes="(max-width: 820px) 100vw, 800px"
+                      className={modalHasScreenshots ? "modal-stage-img" : "project-img"}
+                    />
+                  )}
+
+                  {modalSlides.length > 1 && (
+                    <>
+                      <span className="modal-slide-counter" aria-live="polite">
+                        {activeSlideIndex + 1} / {modalSlides.length}
+                      </span>
+                      <button
+                        id="modal-prev-slide"
+                        type="button"
+                        className="modal-nav-btn modal-nav-prev"
+                        aria-label="Previous screenshot"
+                        onClick={() => stepSlide(-1)}
+                      >
+                        <ChevronLeftIcon size={18} />
+                      </button>
+                      <button
+                        id="modal-next-slide"
+                        type="button"
+                        className="modal-nav-btn modal-nav-next"
+                        aria-label="Next screenshot"
+                        onClick={() => stepSlide(1)}
+                      >
+                        <ChevronRightIcon size={18} />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {modalHasScreenshots && (
+                  <div className="modal-caption-bar">
+                    <p className="modal-caption-text">{activeSlide.caption}</p>
+                    {modalSlides.length > 1 && (
+                      <span className="modal-key-hint" aria-hidden="true">
+                        ← / →
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {modalSlides.length > 1 && (
+                  <div className="modal-thumbs" role="tablist" aria-label="Application screenshots">
+                    {modalSlides.map((slide, idx) => {
+                      const isCurrent = idx === activeSlideIndex;
+                      return (
+                        <button
+                          key={slide.src}
+                          id={`modal-thumb-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={isCurrent}
+                          aria-label={`View screenshot ${idx + 1}: ${slide.caption}`}
+                          className={`modal-thumb ${isCurrent ? "is-active" : ""}`}
+                          onClick={() => setActiveSlideIndex(idx)}
+                        >
+                          <Image
+                            src={slide.src}
+                            alt=""
+                            fill
+                            sizes="130px"
+                            className={`modal-thumb-img ${
+                              slide.viewport === "mobile" ? "is-mobile" : ""
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="modal-content">
@@ -330,6 +509,17 @@ export default function ProjectShowcase() {
                   className="btn btn-primary"
                 >
                   Open Live Demo
+                  <ArrowUpRightIcon size={16} />
+                </a>
+              )}
+              {!selectedProject.liveUrl && selectedProject.releasesUrl && (
+                <a
+                  href={selectedProject.releasesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  Download Android APK
                   <ArrowUpRightIcon size={16} />
                 </a>
               )}
